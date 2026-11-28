@@ -16,8 +16,7 @@
 
 ### Bug Fixes
 
-* **export:** pass Node.js discovery paths to Marp CLI ([ac68ec9](https://github.com/shuuul/obsidian-marp-extended/commit/ac68ec999a71157a18be87ac3381265fd5665a4e))
-* **export:** pass Node.js discovery paths to Marp CLI ([7491138](https://github.com/shuuul/obsidian-marp-extended/commit/7491138a04a5b71e5b0c0511b28ebca2ff5bea7e))
+* **export:** let Obsidian desktop exports find Homebrew’s Node.js, and report when the CLI cannot find Node.js ([#36](https://github.com/shuuul/obsidian-marp-extended/issues/36), [#46](https://github.com/shuuul/obsidian-marp-extended/pull/46)).
 
 
 ### Miscellaneous Chores
