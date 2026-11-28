@@ -30,20 +30,20 @@
 	"license": "MIT",
 	"devDependencies": {
 		"@codemirror/state": "^6.7.6",
-		"@codemirror/view": "^6.43.13",
+		"@codemirror/view": "^6.44.2",
 		"@types/jest": "^30.0.0",
-		"@types/node": "^26.6.3",
+		"@types/node": "^26.6.11",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.11.0",
-		"eslint-plugin-obsidianmd": "^0.4.2",
-		"globals": "^17.12.0",
+		"eslint": "^10.16.0",
+		"eslint-plugin-obsidianmd": "^0.6.0",
+		"globals": "^17.14.0",
 		"jest": "^30.5.2",
 		"jest-environment-jsdom": "^30.5.2",
-		"obsidian": "^1.13.1",
-		"semver": "^7.8.5",
-		"ts-jest": "^29.4.14",
+		"obsidian": "^1.14.4",
+		"semver": "^7.8.6",
+		"ts-jest": "^29.4.15",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
-		"typescript-eslint": "^8.70.1",
+		"typescript-eslint": "^8.74.0",
 		"typescript-native": "npm:typescript@^7.0.2"
 	},
 	"dependencies": {
@@ -51,7 +51,7 @@
 		"@mathjax/mathjax-mhchem-font-extension": "^4.1.3",
 		"@mathjax/src": "^4.1.3",
 		"beautiful-mermaid": "^1.1.3",
-		"shiki": "^4.4.3"
+		"shiki": "^4.6.0"
 	},
 	"marpExtended": {
 		"npxMarpCliPackage": "@marp-team/marp-cli@4.5.1"

@@ -31,6 +31,12 @@ export default [
 	},
 	...obsidianmd.configs.recommended,
 	{
+		files: ['**/*.ts'],
+		rules: {
+			'@typescript-eslint/no-require-imports': 'error',
+		},
+	},
+	{
 		rules: {
 			'obsidianmd/ui/sentence-case': 'off',
 		},

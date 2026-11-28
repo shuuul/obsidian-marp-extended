@@ -906,7 +906,7 @@ export class MarpPreviewView extends ItemView  {
         }
 
         const editorEl = sourceView.contentEl.querySelector('.cm-editor');
-        return editorEl instanceof HTMLElement ? EditorView.findFromDOM(editorEl) : null;
+        return editorEl?.instanceOf(HTMLElement) ? EditorView.findFromDOM(editorEl) : null;
     }
 
     private isPreviewProfilingEnabled(): boolean {
