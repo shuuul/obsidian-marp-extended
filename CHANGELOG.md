@@ -11,6 +11,19 @@
 
 * **export:** remove preview-generated temporary HTML and provide a settings action to clean historical temporary files ([#29](https://github.com/shuuul/obsidian-marp-extended/issues/29))
 
+## [0.13.0](https://github.com/shuuul/obsidian-marp-extended/compare/0.12.1...0.13.0) (2026-11-28)
+
+
+### Bug Fixes
+
+* **export:** pass Node.js discovery paths to Marp CLI ([ac68ec9](https://github.com/shuuul/obsidian-marp-extended/commit/ac68ec999a71157a18be87ac3381265fd5665a4e))
+* **export:** pass Node.js discovery paths to Marp CLI ([7491138](https://github.com/shuuul/obsidian-marp-extended/commit/7491138a04a5b71e5b0c0511b28ebca2ff5bea7e))
+
+
+### Miscellaneous Chores
+
+* **tooling:** adopt Oxc and unify verification ([29b45f5](https://github.com/shuuul/obsidian-marp-extended/commit/29b45f5241f54a1478e5c8106b283a78f4b49fdf))
+
 ## [0.12.1](https://github.com/shuuul/obsidian-marp-extended/compare/0.12.0...0.12.1) (2026-09-28)
 
 
