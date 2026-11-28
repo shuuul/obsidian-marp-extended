@@ -9,6 +9,8 @@ updates:
         patterns:
           - "eslint*"
           - "@typescript-eslint/*"
+          - "oxlint*"
+          - "oxfmt"
           - "typescript*"
           - "jest*"
           - "ts-jest"

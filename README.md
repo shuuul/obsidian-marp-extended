@@ -234,11 +234,8 @@ Requires Node.js **≥ 22.20** for local development. This is separate from the
 Node.js ≥ 20.19 runtime requirement for the optional npx export fallback.
 
 ```bash
-npm install
-npm run typecheck
-npm run lint
-npm test -- --runInBand
-npm run build
+npm ci
+npm run verify
 ```
 
 For live Obsidian testing, copy `.env.local.example` to `.env.local` and set `OBSIDIAN_VAULT` to your vault path. `npm run dev` and `npm run build` will then auto-copy `main.js`, `manifest.json`, `styles.css`, and `marp-engine.cjs` into `<vault>/.obsidian/plugins/marp-extended/`. Reload the dev plugin with the Obsidian CLI:
@@ -254,7 +251,11 @@ Useful scripts:
 | `npm run dev` | Watch build for local development |
 | `npm run build` | Typecheck, build `main.js` + `marp-engine.cjs`, and smoke-test the standalone engine |
 | `npm run typecheck` | Run TypeScript checks only |
-| `npm run lint` | Run ESLint over `src/**/*.ts` |
+| `npm run lint` | Check `src/` and `packages/` with type-aware Oxlint and Obsidian ESLint rules |
+| `npm run lint:fix` | Apply available lint fixes |
+| `npm run format` | Format the root tooling configuration with Oxfmt |
+| `npm run format:check` | Verify the formatting of the root tooling configuration |
+| `npm run verify` | Run the same lint, format, spec, build, and test checks as CI and release workflows |
 | `npm run check:specs` | Validate tracked specs under `specs/` |
 | `npm run sync:themes` | Regenerate `packagedDefaultThemeCss.ts` from `assets/` |
 | `npm test` | Run Jest unit tests |

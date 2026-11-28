@@ -173,7 +173,7 @@ function getClosestElement(target: EventTarget | null): Element | null {
 
 function getElectronOpenExternal(): ((url: string) => unknown) | undefined {
 	try {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports -- Obsidian desktop exposes Electron through CommonJS.
+		// oxlint-disable-next-line typescript/no-require-imports -- Obsidian desktop exposes Electron through CommonJS.
 		const electron = require('electron') as ElectronModule;
 		if (typeof electron.shell?.openExternal === 'function') {
 			return (url) => electron.shell?.openExternal?.(url);

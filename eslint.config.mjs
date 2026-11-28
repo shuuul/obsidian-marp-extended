@@ -1,5 +1,14 @@
 import obsidianmd from 'eslint-plugin-obsidianmd';
 import globals from 'globals';
+import oxlint from './.oxlintrc.json' with { type: 'json' };
+
+// Keep the Obsidian policy and rules without an Oxlint equivalent in ESLint.
+const migratedRules = Object.fromEntries(
+	Object.keys(oxlint.rules).map((rule) => [
+		rule.replace(/^typescript\//, '@typescript-eslint/'),
+		'off',
+	]),
+);
 
 export default [
 	{
@@ -32,9 +41,7 @@ export default [
 	...obsidianmd.configs.recommended,
 	{
 		files: ['**/*.ts'],
-		rules: {
-			'@typescript-eslint/no-require-imports': 'error',
-		},
+		rules: migratedRules,
 	},
 	{
 		rules: {
