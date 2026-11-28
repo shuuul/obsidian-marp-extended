@@ -39,7 +39,7 @@ export async function ensureEngineArtifact(
 	const releaseTarget = path.resolve(directory, 'marp-engine.cjs');
 	let bytes: Buffer;
 	try { bytes = zlib.brotliDecompressSync(Buffer.from(payload.brotliBase64, 'base64')); }
-	catch (error) { throw new Error(`Embedded Marp engine could not be decoded: ${String(error)}`); }
+	catch (error) { throw new Error(`Embedded Marp engine could not be decoded: ${String(error)}`, { cause: error }); }
 	if (hash(bytes, crypto) !== payload.sha256) throw new Error('Embedded Marp engine failed its SHA-256 integrity check.');
 	try {
 		if (fs.existsSync(releaseTarget) && hash(fs.readFileSync(releaseTarget), crypto) === payload.sha256) return releaseTarget;
@@ -64,6 +64,6 @@ export async function ensureEngineArtifact(
 		if (hash(fs.readFileSync(target), crypto) !== payload.sha256) throw new Error('materialized file hash does not match');
 		return target;
 	} catch (error) {
-		throw new Error(`Unable to install marp-engine.cjs in ${directory}: ${String(error)}`);
+		throw new Error(`Unable to install marp-engine.cjs in ${directory}: ${String(error)}`, { cause: error });
 	}
 }

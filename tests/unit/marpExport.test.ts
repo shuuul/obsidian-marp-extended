@@ -286,6 +286,41 @@ test('Marp CLI version check runs the configured executable', async () => {
 	expect(getLastCliArgs()).toEqual(['--version']);
 });
 
+const testOnPosix = process.platform === 'win32' ? test.skip : test;
+
+testOnPosix('Marp CLI inherits GUI PATH entries before the Homebrew fallback', async () => {
+	const previousPath = process.env.PATH;
+	process.env.PATH = '/usr/bin:/bin:/usr/sbin:/sbin';
+
+	try {
+		await MarpExport.getCliVersion({
+			...DEFAULT_SETTINGS,
+			MARP_CLI_PATH: '/opt/homebrew/bin/marp',
+		});
+
+		const env = getLastCliOptions().env as NodeJS.ProcessEnv;
+		expect(env.PATH?.split(':')).toEqual([
+			'/usr/bin', '/bin', '/usr/sbin', '/sbin', '/opt/homebrew/bin', '/usr/local/bin', '/opt/local/bin',
+		]);
+	} finally {
+		if (previousPath === undefined) delete process.env.PATH;
+		else process.env.PATH = previousPath;
+	}
+});
+
+test.each([
+	['env: node: No such file or directory', 'could not find Node.js in its PATH'],
+	['/usr/bin/env: ‘node’: No such file or directory', 'could not find Node.js in its PATH'],
+	['wrapper: node-helper: command not found', 'failed with exit status 127'],
+])('Marp CLI status 127 with stderr %s reports %s', async (stderr, message) => {
+	spawnMock.mockImplementationOnce(() => createMockChildProcess({ exitCode: 127, stderr }));
+
+	await expect(MarpExport.getCliVersion({
+		...DEFAULT_SETTINGS,
+		MARP_CLI_PATH: '/opt/homebrew/bin/marp',
+	})).rejects.toThrow(message);
+});
+
 test('browser auto-detect finds an executable on PATH', () => {
 	const root = mkdtempSync(join(tmpdir(), 'marp-browser-path-'));
 	tempDirectories.push(root);
