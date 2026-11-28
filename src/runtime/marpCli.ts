@@ -84,19 +84,19 @@ function assertDesktopExport(): void {
 
 function getNodeFs(): NodeFsModule {
 	assertDesktopExport();
-	// eslint-disable-next-line @typescript-eslint/no-require-imports -- Obsidian desktop export uses Node fs via require(); dynamic import() fails at runtime
+	// oxlint-disable-next-line typescript/no-require-imports -- Obsidian desktop export uses Node fs via require(); dynamic import() fails at runtime
 	return require('node:fs') as NodeFsModule;
 }
 
 function getNodePath(): NodePathModule {
 	assertDesktopExport();
-	// eslint-disable-next-line @typescript-eslint/no-require-imports -- Obsidian desktop export uses Node path via require(); dynamic import() fails at runtime
+	// oxlint-disable-next-line typescript/no-require-imports -- Obsidian desktop export uses Node path via require(); dynamic import() fails at runtime
 	return require('node:path') as NodePathModule;
 }
 
 function getNodeChildProcess(): NodeChildProcessModule {
 	assertDesktopExport();
-	// eslint-disable-next-line @typescript-eslint/no-require-imports -- Obsidian desktop export uses Node child_process via require(); dynamic import() fails at runtime
+	// oxlint-disable-next-line typescript/no-require-imports -- Obsidian desktop export uses Node child_process via require(); dynamic import() fails at runtime
 	return require('node:child_process') as NodeChildProcessModule;
 }
 

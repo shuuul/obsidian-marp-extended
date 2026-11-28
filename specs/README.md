@@ -26,6 +26,7 @@ Copy [000-template.md](000-template.md) to start a spec.
 | [005-mermaid-autofit-and-packages.md](archive/005-mermaid-autofit-and-packages.md) | 2026-08-15 | packages/ workspace with mermaid-autofit zigzag auto-layout for linear LR/TD Mermaid chains behind MERMAID_AUTO_FIT; extracted code-fence-scanner, marp-dsl, wiki-links packages. |
 | [006-native-mermaid-rendering.md](archive/006-native-mermaid-rendering.md) | 2026-09-06 | Native marp_mermaid tokens with fork figure/autofit; dual-write --bg/--fg onto --marp-mermaid-*; engine failure delegates to the original fence. |
 | [007-bundle-size-reduction.md](archive/007-bundle-size-reduction.md) | 2026-09-06 | main.js 9.75 → 7.70 MiB: Brotli embedded engine payload, Shiki shim trimmed 75 → ~43 grammars, cold MathJax font extensions stubbed (mhchem kept). |
+| [008-oxc-tooling-modernization.md](archive/008-oxc-tooling-modernization.md) | 2026-11-28 | Type-aware Oxlint, Oxfmt tooling checks, shared verification, and a compatible dependency refresh. |
 
 ## Numbering and files
 

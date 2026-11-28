@@ -12,14 +12,14 @@ export type EngineArtifactDependencies = {
 };
 
 function nodeDependencies(): EngineArtifactDependencies {
-	/* eslint-disable @typescript-eslint/no-require-imports -- Obsidian desktop exposes Node built-ins through CommonJS. */
+	/* oxlint-disable typescript/no-require-imports -- Obsidian desktop exposes Node built-ins through CommonJS. */
 	const dependencies = {
 		fs: require('node:fs') as typeof NodeFs,
 		path: require('node:path') as typeof NodePath,
 		zlib: require('node:zlib') as typeof NodeZlib,
 		crypto: require('node:crypto') as typeof NodeCrypto,
 	};
-	/* eslint-enable @typescript-eslint/no-require-imports -- Keep the exception scoped to desktop built-ins. */
+	/* oxlint-enable typescript/no-require-imports -- Keep the exception scoped to desktop built-ins. */
 	return dependencies;
 }
 

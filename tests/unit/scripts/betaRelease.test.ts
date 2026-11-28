@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import packageMetadata from '../../../package.json';
 
 const nodeRequire = createRequire(join(process.cwd(), 'package.json'));
 const {
@@ -113,15 +114,15 @@ describe('Pivi-style release workflows', () => {
 	});
 
 	test('uses the same mandatory quality gates in CI and release', () => {
-		for (const command of [
-			'npm run typecheck',
+		expect(qualityGates).toContain('run: npm run verify');
+		expect(packageMetadata.scripts.verify.split(' && ')).toEqual([
 			'npm run lint',
+			'npm run format:check',
 			'npm run check:specs',
-			'npm test -- --runInBand',
 			'npm run build',
-		]) {
-			expect(qualityGates).toContain(command);
-		}
+			'npm test -- --runInBand',
+		]);
+		expect(packageMetadata.scripts.build).toMatch(/^npm run typecheck && /);
 		expect(verifyWorkflow).toContain('uses: ./.github/actions/quality-gates');
 		expect(workflow).toContain('uses: ./.github/actions/quality-gates');
 	});
