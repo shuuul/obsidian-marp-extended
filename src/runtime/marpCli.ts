@@ -253,6 +253,11 @@ function getMarpCliEnvironment(settings: MarpExtendedSettings): Record<string, s
 			envCopy[key] = env[key] ?? '';
 		}
 	}
+	// CLI and npx scripts can need Node.js from the same fallback directories used for discovery.
+	if (process.platform !== 'win32') {
+		const path = getNodePath();
+		envCopy.PATH = getPathSearchDirectories(path).join(path.delimiter);
+	}
 	if (settings.CHROME_PATH.trim()) {
 		envCopy.CHROME_PATH = settings.CHROME_PATH.trim();
 	}
@@ -418,13 +423,15 @@ function toUserFacingCliError(error: MarpCliProcessError): MarpCLIError {
 	}
 
 	const output = getMarpCliOutput(error);
+	const suffix = output ? `\n\n${output}` : '';
+	if (error.exitCode === 127 && /^(?:\/usr\/bin\/)?env: [‘'"]?node[’'"]?: (?:No such file or directory|not found)\r?$/im.test(error.stderr)) {
+		return new MarpCLIError(`Marp CLI could not find Node.js in its PATH. Make sure the Node.js bin directory is on the PATH available to Obsidian, or configure the Marp CLI path to point to a wrapper that invokes Node.js by absolute path.${suffix}`);
+	}
 	if (isMissingBrowserError(output)) {
-		const suffix = output ? `\n\n${output}` : '';
 		return new MarpCLIError(`Marp CLI could not find Chrome, Chromium, or Microsoft Edge. Install a supported browser or set CHROME_PATH in Marp Extended settings.${suffix}`);
 	}
 
 	const status = error.exitCode == null ? `error code ${String(error.code ?? 'unknown')}` : `exit status ${error.exitCode}`;
-	const suffix = output ? `\n\n${output}` : '';
 	return new MarpCLIError(`Marp CLI failed with ${status}.${suffix}`);
 }
 
