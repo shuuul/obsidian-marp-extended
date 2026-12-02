@@ -51,6 +51,18 @@ esbuild.config.mjs                  # Build/watch configuration
 CHANGELOG.md                        # Release notes
 ```
 
+## AGENTS.md hierarchy and maintenance
+
+Read this file and the nested guidance covering the paths you work on. Each nested file links to its nearest ancestor.
+
+- [Plugin source](src/AGENTS.md) covers the Obsidian host, shared deck preparation, and standalone runtime.
+- [Workspace packages](packages/AGENTS.md) links to the four private npm packages.
+- [Tests](tests/AGENTS.md) covers the Jest projects and mocks.
+- [Packaged assets](assets/AGENTS.md) covers theme CSS and regeneration.
+- [Obsidian Marp skill](skills/obsidian-marp/AGENTS.md) covers the bundled skill and reference refreshes.
+
+Before each commit, review the intended diff and the root and nested `AGENTS.md` files that apply to the changed paths. If the work changes the layout, commands, architecture, or local rules, update the affected guidance and stage it with the related changes. Update the hierarchy links when a nested file is added, moved, or removed.
+
 ## Commands
 
 Run `npm run verify` for the same checks as CI and releases. Individual checks are available for focused changes:

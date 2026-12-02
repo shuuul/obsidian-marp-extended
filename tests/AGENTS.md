@@ -1,5 +1,7 @@
 # `tests/` — Jest unit + integration tests
 
+Follow the [root guidance](../AGENTS.md).
+
 Tests run in Node via Jest and ts-jest. Use the npm scripts rather than calling Jest directly so arguments go through the shared runner.
 
 ## Commands

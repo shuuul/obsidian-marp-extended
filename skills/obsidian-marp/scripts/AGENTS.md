@@ -1,5 +1,7 @@
 # Script guidance
 
+Follow the [skill guidance](../AGENTS.md).
+
 - Run reference refreshes from the repository root:
 
   ```bash
